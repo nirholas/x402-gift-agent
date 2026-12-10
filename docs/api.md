@@ -9,7 +9,7 @@ purchased artifact is always in the `200` body.
 | Route | Price | Returns |
 |---|---|---|
 | `POST /gifts` | $0.11 (gift amount + $0.01 fee — e.g. `?amount=0.10`) | Signed gift voucher (claim code, task budget, expiry) |
-| `POST /claim/:code` | free | Voucher validation + signed spendable credit record |
+| `POST /claim/:code` | free | Voucher validation + signed credit record |
 | `GET /gifts/:id` | free | Voucher status snapshot (claim code redacted) |
 | `GET /credits/:wallet` | free | Signed credit records owned by that wallet |
 | `GET /stats` | free | Aggregate counters |
@@ -130,9 +130,9 @@ PRIVATE_KEY=0x... npm run client
 ## POST /claim/:code
 
 **Price**: free  
-**Returns**: Voucher validation + signed spendable credit record
+**Returns**: Voucher validation + signed credit record
 
-Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed spendable credit record.
+Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed credit record.
 
 ### Path parameters
 

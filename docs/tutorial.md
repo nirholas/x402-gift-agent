@@ -11,7 +11,7 @@ cd x402-gift-agent
 npm install
 ```
 
-Node 18 or newer.
+Node `^22.20.0` or `>=24.5.0` (see `engines` in package.json).
 
 ## 2. Configure
 
@@ -124,16 +124,23 @@ NETWORK=base \
 SOLANA_NETWORK=mainnet-beta \
 PAY_TO_ADDRESS=0xYourRealAddress \
 SOLANA_PAY_TO_ADDRESS=YourRealSolanaPubkey \
-FACILITATOR_URL=https://your-mainnet-evm-facilitator \
+FACILITATOR_URL=https://facilitator.payai.network \
 SOLANA_FACILITATOR_URL=https://facilitator.payai.network \
+SOLANA_FEE_PAYER=CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww \
 SIGNING_SECRET=$(openssl rand -hex 32) \
 npm run build && npm start
 ```
 
-Mainnet USDC is real money: use mainnet-capable facilitators on **both** rails
-(Coinbase CDP's for Base, for example; PayAI already lists `solana` mainnet),
-set a real `SIGNING_SECRET`, and put the service behind TLS so the `resource`
-URL in the 402 challenge matches what clients actually call.
+Mainnet USDC is real money: use a facilitator that lists your mainnet network
+on **both** rails (`x402.org/facilitator` lists only `base-sepolia` and
+`solana-devnet`; PayAI lists `base` and `solana`, checked 2026-12-10), set a
+real `SIGNING_SECRET`, and put the service behind TLS so the `resource` URL in
+the 402 challenge matches what clients actually call.
+
+The Solana fee payer is read from the Solana facilitator's `/supported` on the
+first 402. If that call fails the server falls back to PayAI's devnet sponsor,
+which cannot sponsor mainnet, so pin PayAI's mainnet sponsor:
+`SOLANA_FEE_PAYER=CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww`.
 
 ## 8. Wallet identity on both rails
 

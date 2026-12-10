@@ -256,8 +256,8 @@
     },
     "/claim/{code}": {
       "post": {
-        "summary": "Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed spendable credit record.",
-        "description": "Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed spendable credit record. Free.",
+        "summary": "Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed credit record.",
+        "description": "Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed credit record. Free.",
         "operationId": "claimVoucher",
         "tags": [
           "free"
@@ -275,7 +275,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Voucher validation + signed spendable credit record",
+            "description": "Voucher validation + signed credit record",
             "content": {
               "application/json": {
                 "schema": {

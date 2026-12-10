@@ -1,7 +1,7 @@
 {
   "name": "x402-gift-agent",
   "version": "0.1.0",
-  "description": "Buy signed gift vouchers that fund another agent's task, and redeem claim codes for spendable credit records.",
+  "description": "Buy signed gift vouchers that fund another agent's task, and redeem claim codes for credit records.",
   "author": {
     "name": "nirholas"
   },

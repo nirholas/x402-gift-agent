@@ -1,19 +1,19 @@
 # x402-gift-agent
 
-> Fund someone else's agent task: buy a signed gift voucher, recipient's agent redeems it for execution with receipts
+> x402-gift-agent is a self-hosted Express and TypeScript server that sells signed gift vouchers for agent task budgets over x402, paid in USDC on Solana or Base. The recipient redeems the claim code for free and gets a signed credit record. Payment settles to the operator wallet and credits are signed records, not on-chain balances.
 
 x402-gift-agent is an open-source repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
 - [README](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md): install, usage and reference
-- [Why x402 for this](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#why-x402-for-this)
-- [Pay in USDC on Base or Solana: your client picks the rail](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#pay-in-usdc-on-base-or-solana-your-client-picks-the-rail)
 - [Quickstart](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#quickstart)
 - [API](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#api)
-- [How x402 works here](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#how-x402-works-here)
-- [Real backend / API keys](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#real-backend-api-keys)
-- [Human checkout](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#human-checkout)
+- [What a voucher is and is not](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#what-a-voucher-is-and-is-not)
+- [Payment rails](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#payment-rails)
+- [Configuration](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#configuration)
+- [FAQ](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#faq)
+- [Tests](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#tests)
 - [For AI agents](https://github.com/nirholas/x402-gift-agent/blob/HEAD/README.md#for-ai-agents)
 - [AGENTS.md](https://github.com/nirholas/x402-gift-agent/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/x402-gift-agent/blob/HEAD/llms-full.txt): the README inlined

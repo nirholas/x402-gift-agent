@@ -4,22 +4,25 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Fund someone else's agent task - buy a signed gift voucher, recipient's agent redeems it for execution with receipts
+x402-gift-agent is a self-hosted Express and TypeScript server that sells signed gift vouchers for agent task budgets over x402 (USDC on Solana or Base). The recipient redeems the claim code for free and gets a signed credit record.
 
 - Homepage: https://nirholas.github.io/x402-gift-agent/
 - Source: https://github.com/nirholas/x402-gift-agent
-- Primary language: TypeScript
+- Primary language: TypeScript (Node `^22.20.0 || >=24.5.0`)
 - License: Apache License 2.0 (see the LICENSE file)
 
 ## Repository layout
 
-- `docs/`
-- `examples/`
-- `public/`
-- `src/`
-- `README.md`
-- `LICENSE`
-- `package.json`
+- `src/server.ts`: Express app, routes, startup banner.
+- `src/payments.ts`: the dual-rail 402 (Solana and EVM), per-rail facilitators, lazy Solana fee payer discovery, settle-before-handler paywall.
+- `src/service.ts`: amount clamping (whole cents), vouchers, claiming, credits, `GiftError` codes.
+- `src/store.ts`: JSON ledgers in `DATA_DIR` (`vouchers.json`, `credits.json`, gitignored).
+- `src/sign.ts`: HMAC-SHA256 over canonical JSON with `SIGNING_SECRET`.
+- `src/wallet.ts`: EVM address and Solana pubkey parsing and comparison.
+- `src/checkout.ts`: `/api/x402-checkout` helper for the browser payment modal.
+- `tests/`: `service.test.ts` and `register.mjs` (resolver hook that maps `.js` import specifiers to `.ts`).
+- `public/`: files the app serves (demo page, `openapi.json`, `.well-known/x402`). `docs/`: the GitHub Pages site, a different set of files.
+- `plugins/`, `.claude-plugin/`: the Claude Code plugin. `examples/`: `agent-client.ts` (Base Sepolia), curl and MCP tool samples.
 
 ## Setup
 
@@ -31,11 +34,20 @@ npm install
 
 | Task | Command |
 |---|---|
-| dev | `npm run dev` |
-| start | `npm start` |
+| dev (port 4022) | `npm run dev` |
+| test | `npm test` |
 | build | `npm run build` |
+| start (built) | `npm start` |
+| example client | `PRIVATE_KEY=0x... npm run client` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run `npm test` before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+
+## Facts to keep true
+
+- The only paid route is `POST /gifts` (gift amount plus a $0.01 fee). Claims, lookups and `/verify` are free.
+- Payment settles to the operator's `payTo` wallet. Nothing is escrowed and no route spends a credit.
+- Both rails default to test networks (`base-sepolia`, `solana-devnet`). `x402.org/facilitator` lists only test networks.
+- `SIGNING_SECRET` defaults to a public string. Say so in docs, never rely on it.
 
 ## Conventions
 

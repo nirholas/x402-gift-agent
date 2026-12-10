@@ -130,7 +130,7 @@
     },
     {
       "resource": "POST /claim/:code",
-      "description": "Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed spendable credit record.",
+      "description": "Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed credit record.",
       "price": "$0",
       "network": "base-sepolia",
       "asset": "USDC",

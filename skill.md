@@ -56,7 +56,7 @@ Response `201`:
 ```
 
 ### POST /claim/:code — free
-Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed spendable credit record.
+Redeem a claim code against a wallet. Free — the sponsor already paid. Returns voucher validation plus a signed credit record.
 
 Request body:
 ```json

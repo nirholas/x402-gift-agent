@@ -54,7 +54,7 @@ const claim = await (await fetch(`${BASE}/claim/${voucher.claimCode}`, {
   method: "POST", headers: { "content-type": "application/json" },
   body: JSON.stringify({ wallet: theirWallet }),
 })).json();
-claim.credit.budget;   // "$0.50" — signed, spendable
+claim.credit.budget;   // "$0.50" — signed
 ```
 
 On the Solana side, the `accepts` entry carries `extra.feePayer` — the Solana
