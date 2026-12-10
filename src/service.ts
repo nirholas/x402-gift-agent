@@ -86,7 +86,10 @@ export function resolveGiftAmount(raw: unknown): number {
         ? Number(raw.replace(/^\$/, ""))
         : NaN;
   const amount = Number.isFinite(n) && n > 0 ? n : DEFAULT_GIFT;
-  return Math.min(Math.max(amount, MIN_GIFT), MAX_GIFT);
+  // Whole cents only: the quoted price, the voucher budget and the fee are all
+  // printed to two decimals, and a fractional cent rounds each of them differently.
+  const cents = Math.round(amount * 100) / 100;
+  return Math.min(Math.max(cents, MIN_GIFT), MAX_GIFT);
 }
 
 export function money(n: number): string {
